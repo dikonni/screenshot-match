@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep QADAM's domain data and browser persistence in `src/lib/qadam`, reusable interface elements in `src/components/qadam`, and page entry points in TanStack file routes so navigation remains typed and domain rules testable.
+- This application intentionally uses browser-local persistence, not authentication or a connected backend, because the requested experience is an explicitly local demonstration.
+- Quiz sessions persist remaining time and a wall-clock high-water mark, using monotonic elapsed time while open, so refreshes and backward clock changes cannot replenish the countdown; client-only storage is not tamper-proof.
