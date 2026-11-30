@@ -1,0 +1,9 @@
+import {createFileRoute,useNavigate} from '@tanstack/react-router';
+import {useState} from 'react';
+import {QrCode,ArrowRight} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {PageTitle,metadata} from '@/components/qadam/shared';
+import {QRImage,Scanner} from '@/components/qadam/qr-tools';
+import {subjects,getSubject} from '@/lib/qadam/data';
+export const Route=createFileRoute('/qr')({validateSearch:(s:Record<string,unknown>)=>({subject:typeof s['subject']==='string'?s['subject']:'math'}),head:()=>metadata('QR-кодпен кіру','QADAM пәнінің QR-кодын жаса, жүкте немесе камерамен ойынға қосыл.'),component:QR});
+function QR(){const search=Route.useSearch();const [subject,setSubject]=useState(getSubject(search.subject).id as string);const [code,setCode]=useState('');const navigate=useNavigate();return <div className="page"><PageTitle eyebrow="БІР СКАН — ЖАҢА ҚАДАМ" title="QR-код арқылы кіру" description="Пәннің QR-кодын жаса немесе дайын кодты камерамен сканерле."/><div className="qr-layout"><section className="qr-panel"><h2><QrCode className="inline mr-2" size={20}/>Пәннің QR-коды</h2><label>Пәнді таңда<select value={subject} onChange={e=>setSubject(e.target.value)}>{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><QRImage path={`/levels?subject=${subject}`}/></section><section className="qr-panel"><h2>Ойынға қосылу</h2><Scanner/><form className="mt-8" onSubmit={e=>{e.preventDefault();if(code.trim())navigate({to:'/room',search:{code:code.trim().toUpperCase()}});}}><label>Немесе бөлме кодын енгіз<input value={code} onChange={e=>setCode(e.target.value.toUpperCase())} placeholder="6 таңбалы код" maxLength={6} required/></label><Button type="submit" className="mt-3">Бөлмеге кіру <ArrowRight/></Button></form></section></div></div>}

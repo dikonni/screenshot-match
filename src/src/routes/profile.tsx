@@ -1,0 +1,8 @@
+import {createFileRoute, useNavigate} from '@tanstack/react-router';
+import {useEffect,useState} from 'react';
+import {UserRound,ArrowRight} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {PageTitle,metadata} from '@/components/qadam/shared';
+import {useStore,updateStore,validProfile} from '@/lib/qadam/storage';
+export const Route=createFileRoute('/profile')({head:()=>metadata('Ойыншы профилі','Атың мен тобыңды енгізіп, QADAM білім ойынына қосыл.'),component:Profile});
+function Profile(){const store=useStore();const [name,setName]=useState('');const [group,setGroup]=useState('');const [error,setError]=useState('');const navigate=useNavigate();useEffect(()=>{if(store.profile){setName(store.profile.name);setGroup(store.profile.group);}},[store.profile]);return <div className="page"><div className="form-panel"><div className="form-icon"><UserRound size={28}/></div><PageTitle eyebrow="СЕНІҢ АЛҒАШҚЫ ҚАДАМЫҢ" title={store.profile?'Профиліңді өзгерту':'Танысып алайық!'} description="Білім сапарындағы жетістіктерің өз атыңмен сақталады."/><form onSubmit={e=>{e.preventDefault();if(!validProfile(name,group)){setError('Аты-жөніңді (кемінде 2 әріп) және тобыңды енгіз.');return;}updateStore({profile:{name:name.trim(),group:group.trim()}});navigate({to:'/modes'});}}><label>Аты-жөні<input value={name} onChange={e=>setName(e.target.value)} placeholder="Аты-жөніңді енгіз" autoComplete="name" maxLength={80}/></label><label>Тобы<input value={group} onChange={e=>setGroup(e.target.value)} placeholder="Мысалы: ИС-23" maxLength={30}/></label>{error&&<p className="form-error" role="alert">{error}</p>}<Button type="submit" size="lg">Ойынға кіру <ArrowRight/></Button></form></div></div>}

@@ -1,0 +1,10 @@
+import { Link } from '@tanstack/react-router';
+import { ArrowUpRight, ChevronRight, GraduationCap, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { subjects } from '@/lib/qadam/data';
+export function Brand() {return <Link to="/" className="brand"><span className="brand-icon"><Zap fill="currentColor"/></span><span>QADAM<span className="brand-dot">.</span></span></Link>}
+export function PageTitle({eyebrow,title,description}:{eyebrow:string;title:string;description?:string}) {return <div className="page-title"><div className="eyebrow"><span/>{eyebrow}</div><h1>{title}</h1>{description&&<p>{description}</p>}</div>}
+export function SubjectGrid({compact=false}:{compact?:boolean}) {return <div className={`subject-grid ${compact?'compact':''}`}>{subjects.map(s=><Link key={s.id} to="/levels" search={{subject:s.id}} className={`subject-card tone-${s.tone}`}><div className="subject-card-top"><span className="subject-symbol">{s.icon}</span><ArrowUpRight size={19}/></div><h3>{s.name}</h3><p>{s.description}</p><div className="subject-card-bottom"><span>15 тапсырма <i/> 5 деңгей</span><ChevronRight size={17}/></div></Link>)}</div>}
+export function DemoNote({teacher=false}:{teacher?:boolean}) {return <div className="demo-note"><GraduationCap size={18}/>{teacher?'Мұғалім кабинеті — жергілікті көрсетілім. Бұл қорғалған әкімшілік жүйе емес.':'Жергілікті көрсетілім: деректер осы браузерде сақталады. Әртүрлі құрылғылар арасында синхрондау жоқ.'}</div>}
+export function Empty({text}:{text:string}) {return <div className="empty-state"><GraduationCap size={44}/><h3>{text}</h3><Button asChild><Link to="/subjects">Пәнді таңдау <ChevronRight/></Link></Button></div>}
+export function metadata(title:string,description:string) {return {meta:[{title:`${title} — QADAM`},{name:'description',content:description},{property:'og:title',content:`${title} — QADAM`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
