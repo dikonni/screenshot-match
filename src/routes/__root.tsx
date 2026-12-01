@@ -95,7 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -137,7 +139,7 @@ function RootComponent() {
       <header className="site-header"><Brand/><nav className="site-nav">{navigation}</nav><div className="header-actions"><span className="language">ҚАЗ ⌄</span><Button asChild variant="outline"><Link to="/profile">{store.profile?<UserRound size={15}/>:<LogIn size={15}/>}<span className="student-tag">{store.profile?.name ?? 'Кіру'}</span></Link></Button><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={open?'Мәзірді жабу':'Мәзірді ашу'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</Button></div></header>
       {open&&<nav className="mobile-nav">{navigation}</nav>}
       <main className="main-wrap"><Outlet /></main>
-      <footer className="site-footer"><div className="footer-brand"><Brand/><span>Білімге бастар ойын жолы</span></div><div className="footer-links"><Link to="/teacher">Мұғалімге</Link><Link to="/qr">QR-код</Link><span>© 2026 QADAM</span></div></footer>
+      <footer className="site-footer"><div className="footer-brand"><Brand/><span>Білімге бастар ойын жолы</span></div><div className="footer-links"><Link to="/teacher">Мұғалімге</Link><Link to="/qr" search={{subject:'math'}}>QR-код</Link><span>© 2026 QADAM</span></div></footer>
       {notice&&<div className="status-message" role="alert">Браузерде сақтау мүмкін болмады. Бос орын мен рұқсаттарды тексеріңіз.<Button size="icon" variant="ghost" aria-label="Жабу" onClick={()=>setNotice(false)}><X/></Button></div>}
     </QueryClientProvider>
   );
