@@ -31,5 +31,5 @@ use the editor.
 
 ## Application structure
 - Keep QADAM's domain data and browser persistence in `src/lib/qadam`, reusable interface elements in `src/components/qadam`, and page entry points in TanStack file routes so navigation remains typed and domain rules testable.
-- This application intentionally uses browser-local persistence, not authentication or a connected backend, because the requested experience is an explicitly local demonstration.
+- Group play uses Lovable Cloud for authenticated sessions, persistent data, Realtime updates, and server-authoritative scoring; browser-local persistence remains only for the existing individual demonstration.
 - Quiz sessions persist remaining time and a wall-clock high-water mark, using monotonic elapsed time while open, so refreshes and backward clock changes cannot replenish the countdown; client-only storage is not tamper-proof.
